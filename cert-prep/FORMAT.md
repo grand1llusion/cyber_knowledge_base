@@ -34,7 +34,7 @@ Anything after this line until the next question.
 ---
 ```
 
-* The header is `### Q<id> · <domain>`. The original bank form `### Question 12 - [Domain]` also works.
+* The header is `### Q<id> · <domain>`. The id can be `Q12`, `QLA21-01`, `Q1D01` and similar (letters, digits and dashes); it must be unique within a deck. The original bank form `### Question 12 - [Domain]` also works.
 * Options run `A.` through `H.`. Multi-answer uses `**Answer:** A, C`.
 * No `Answer` line means a **self-check** item: you see the explanation and grade yourself.
 * `**Exam domain:**` overrides the domain used for mastery when the source tag comes from an older exam version.

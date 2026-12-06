@@ -222,3 +222,12 @@ table.lessons tr.done a{color:var(--ink-2)}
 .lesson,.trap,.qc,.lessonnav{max-width:820px}
 table.lessons td.mono{white-space:nowrap}
 @media(max-width:820px){table.lessons td:nth-child(5),table.lessons td:nth-child(6){display:none}.studystat b{font-size:1.2rem}}
+
+/* PBQ: numbered checkbox lines, checkbox grid, drag targets */
+.choice.lines{font-family:var(--mono);font-size:.82rem}
+.choice.lines label.ln{gap:6px;align-items:center;padding:1px 0}
+.choice.lines .no{min-width:1.8em;text-align:right;color:var(--ink-2)}
+.choice.lines code{white-space:pre-wrap;word-break:break-all}
+.matrix td.right{background:#EAF5EE}.matrix td.wrong{background:#FBECE8}
+.tok[draggable=true]{cursor:grab}
+.slot.over{background:#3A6075;border-style:solid}

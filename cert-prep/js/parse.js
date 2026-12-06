@@ -24,8 +24,10 @@
     for(const raw of parts){
       const nl=raw.indexOf('\n'); const head=raw.slice(0,nl<0?raw.length:nl).trim(); let rest=nl<0?'':raw.slice(nl+1);
       let qid, domain='';
-      let m=head.match(/^Q(?:uestion)?\s*([A-Za-z]?\d+[a-z]?)\s*(?:[·\-–]\s*\[?([^\]]*)\]?)?/);
-      if(m){ qid='Q'+m[1]; domain=(m[2]||'').trim(); } else { qid=head.slice(0,20); }
+      let m=head.match(/^Question\s+(\d+[a-z]?)\s*(?:[·\-–]\s*\[?([^\]]*)\]?)?/);
+      if(m){ qid='Q'+m[1]; domain=(m[2]||'').trim(); }
+      else if((m=head.match(/^(Q[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\s*(?:[·\-–]\s*\[?([^\]]*)\]?)?/))){ qid=m[1]; domain=(m[2]||'').trim(); }
+      else { qid=head.slice(0,20); }
       rest=rest.replace(/^-{3,}\s*$/mg,'').replace(/^={5,}\s*$/mg,'');
       let examDomain=''; const xd=rest.match(/^\*\*Exam domain:\*\*\s*(.*)$/m); if(xd){ examDomain=xd[1].trim(); rest=rest.replace(xd[0],''); }
       let flags=[]; const fm=rest.match(/^\*\*Flags:\*\*\s*(.*)$/m); if(fm){ flags=fm[1].split(/\s*,\s*/).filter(Boolean); rest=rest.replace(fm[0],''); }
@@ -106,7 +108,7 @@
     if(meta.format==='certprep-study/1'||meta.kind==='study'){ const items=parseStudy(body); if(!items.length) throw new Error(fname+': no lessons found.');
       const d=finish(meta,items,fname,'study'); const sec={}; String(meta.sections||'').split(';').forEach(p=>{ const i=p.indexOf('='); if(i>0) sec[p.slice(0,i).trim()]=p.slice(i+1).trim(); }); d.sections=sec; return d; }
     let items;
-    if(/^###\s+(Q\d|Question\s+\d)/m.test(body)) items=parseCompTIA(body);
+    if(/^###\s+(Q[A-Za-z]*\d|Question\s+\d)/m.test(body)) items=parseCompTIA(body);
     else if(/^###\s+[A-Z]\d+\.\s/m.test(body)) items=parseTestBank(body);
     else items=parseSimple(body);
     if(!items.length) throw new Error(fname+': no questions found. See FORMAT.md for the supported layouts.');
